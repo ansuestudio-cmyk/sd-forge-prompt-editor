@@ -2481,33 +2481,32 @@
                     const parsed = JSON.parse(content);
 
                     if (parsed.positive && typeof parsed.positive === 'object') {
-                        const lockedState = {};
-                        categories.forEach(c => {
-                            if (lockedCategoriesSet.has(c.id)) {
-                                lockedState[c.id] = [...(categoryData[c.id] || [])];
-                            }
-                            if (!lockedCategoriesSet.has(c.id)) categoryData[c.id] = [];
-                        });
-                        categoryData[UNCLASSIFIED_ID] = [];
-
-                        for (const [catId, tags] of Object.entries(parsed.positive)) {
-                            if (Array.isArray(tags)) {
-                                if (lockedCategoriesSet.has(catId)) continue;
-                                
-                                if (categories.find(c => c.id === catId) || catId === UNCLASSIFIED_ID) {
-                                    categoryData[catId] = tags;
-                                } else {
-                                    tags.forEach(t => categoryData[UNCLASSIFIED_ID].push(t));
-                                }
-                            }
-                        }
-
-                        Object.keys(lockedState).forEach(id => {
-                            categoryData[id] = lockedState[id];
-                        });
-                        
-                        rebuildAllPhrases();
+    // 遍历 AI 返回的所有分类节点
+    for (const [catId, tags] of Object.entries(parsed.positive)) {
+        if (Array.isArray(tags)) {
+            // 如果分类被用户锁定了，则不接受 AI 修改
+            if (lockedCategoriesSet.has(catId)) continue;
+            
+            // 校验是否是合法的分类 ID
+            if (categories.find(c => c.id === catId) || catId === UNCLASSIFIED_ID) {
+                // 直接局部替换受影响的分类内容，不提及的分类保持原样，绝不提前清空
+                categoryData[catId] = tags; 
+            } else {
+                // 如果 AI 返回了未知的分类 ID，安全起见塞进未分类
+                tags.forEach(t => {
+                    if (!categoryData[UNCLASSIFIED_ID].includes(t)) {
+                        categoryData[UNCLASSIFIED_ID].push(t);
                     }
+                });
+            }
+        }
+    }
+    
+    // 重新清洗并同步全局总词条池
+    rebuildAllPhrases();
+}
+
+                        
 
                     if (parsed.negative !== undefined) {
                         editedNegativePrompt = parsed.negative;
