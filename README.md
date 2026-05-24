@@ -1,7 +1,7 @@
 # sd-forge-prompt-editor
 # ✨ AI 提示词编辑器 (AI Prompt Editor)
 <img width="2560" height="1228" alt="208fb72b-8763-4059-b132-9461ed6aab61" src="https://github.com/user-attachments/assets/dc45545c-b800-48ae-910c-cabb8e9fc720" />
-一个专为 AI 绘画（Stable Diffusion / Midjourney 等）打造的、具备高度交互性与智能化特征的现代化提示词（Prompt）工作流编辑器。它不仅支持传统的拖拽归类与可视化看板，还深度集成了 **大模型图像反推**、**AI 智能分类** 以及 **AI 一键对话修改** 的三通道独立 AI 架构。
+一个专为 AI 绘画（Stable Diffusion ）打造的、具备高度交互性与智能化特征的现代化提示词（Prompt）工作流编辑器。它不仅支持传统的拖拽归类与可视化看板，还深度集成了 **大模型图像反推**、**AI 智能分类** 以及 **AI 一键对话修改** 的三通道独立 AI 架构。
 
 > 💡 **免安装，即开即用**：全网页端实现，核心功能本地处理，支持数据持久化，同时具备卓越的 WebUI 内嵌及双屏跨窗口同步通信能力。
 
